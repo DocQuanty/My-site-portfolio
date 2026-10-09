@@ -8,6 +8,34 @@
 
   root.classList.add('js');
 
+  // Scrollbar width, so the full-bleed showcase band does not cause sideways scroll.
+  function sbw() { root.style.setProperty('--sbw', (innerWidth - root.clientWidth) + 'px'); }
+  sbw(); addEventListener('resize', sbw);
+
+  // Showcase headline: words animate in when the band scrolls into view.
+  $$('.sc-title > [data-lang]').forEach(function (g) { $$('.w', g).forEach(function (w, i) { w.style.setProperty('--i', i); }); });
+  var title = document.querySelector('.sc-title');
+  if (title) {
+    if (reduced || !('IntersectionObserver' in window)) title.classList.add('is-in');
+    else {
+      var tio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { title.classList.add('is-in'); tio.disconnect(); countUp(); }
+      }, { threshold: 0.4 });
+      tio.observe(title);
+    }
+  }
+  function countUp() {
+    $$('[data-count]').forEach(function (el) {
+      var target = +el.getAttribute('data-count'), t0 = null;
+      requestAnimationFrame(function step(t) {
+        if (t0 === null) t0 = t + 300;
+        var p = Math.min(1, Math.max(0, (t - t0) / 1000));
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }
+
   // Split hero headings into words for a staggered entrance.
   $$('[data-split]').forEach(function (h) {
     var words = h.textContent.trim().split(/\s+/);
@@ -29,7 +57,7 @@
 
   // Scroll reveal: only what starts below the fold, so nothing visible flickers.
   if (!reduced && 'IntersectionObserver' in window) {
-    var targets = $$('section:not(.hero) > h2, .now__grid > div, .card, .shot, .front__lead, .pubs li, .pubs > p, .contact > p, .front__more')
+    var targets = $$('section:not(.hero):not(.showcase) > h2, .now__grid > div, .card, .shot, .sc-eyebrow, .sc-lead, .sc-stats, .sc-more, .pubs li, .pubs > p, .contact > p')
       .filter(function (el) { return el.getBoundingClientRect().top > innerHeight * 0.9; });
     var io = new IntersectionObserver(function (entries) {
       var n = 0;

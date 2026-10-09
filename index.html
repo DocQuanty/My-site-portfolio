@@ -10,6 +10,9 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <script>
     // Apply saved theme and language before first paint to avoid a flash.
     // Language default: browser language uk → Ukrainian, anything else → English.
@@ -223,12 +226,22 @@
 
     </section>
 
-    <section id="frontend" class="front">
-      <h2 data-lang="en">Front-end</h2>
-      <h2 data-lang="uk">Верстка</h2>
-      <p class="front__lead" data-lang="en">Where I started: adaptive layouts from 2020–2023, bugs fixed and motion added in 2026. Hover a preview to scroll through the page.</p>
-      <p class="front__lead" data-lang="uk">З чого я починав: адаптивна верстка 2020–2023 років, у 2026-му виправлені баги й додані анімації. Наведіть на превʼю — сторінка прокрутиться.</p>
-      <div class="front__grid">
+    <section id="frontend" class="showcase">
+      <div class="showcase__bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span><span class="grid"></span><span class="grain"></span></div>
+      <div class="showcase__inner">
+        <p class="sc-eyebrow"><span class="sc-dot"></span><span data-lang="en">Front-end · 2020–2023</span><span data-lang="uk">Верстка · 2020–2023</span></p>
+        <h2 class="sc-title">
+          <span data-lang="en"><span class="w">Layouts</span> <span class="w">I</span> <span class="w">built</span> <span class="w">by</span> <span class="w">hand,</span><br><em class="w">before</em> <em class="w">AI.</em></span>
+          <span data-lang="uk"><span class="w">Верстка,</span> <span class="w">зроблена</span> <span class="w">руками,</span><br><em class="w">до</em> <em class="w">AI.</em></span>
+        </h2>
+        <p class="sc-lead" data-lang="en">Five adaptive projects — a React travel landing, a catalog with working filters, a store, a corporate landing and a course page. Hover a preview to scroll through the page.</p>
+        <p class="sc-lead" data-lang="uk">П’ять адаптивних проєктів: туристичний лендінг на React, каталог із робочими фільтрами, магазин, корпоративний лендінг і сторінка курсу. Наведіть на превʼю — сторінка прокрутиться.</p>
+        <div class="sc-stats">
+          <div class="sc-stat"><b data-count="5">5</b><span data-lang="en">projects</span><span data-lang="uk">робіт</span></div>
+          <div class="sc-stat"><b>2020–23</b><span data-lang="en">years</span><span data-lang="uk">роки</span></div>
+          <div class="sc-stat"><b>390+</b><span data-lang="en">px, adaptive</span><span data-lang="uk">px — адаптив</span></div>
+        </div>
+        <div class="front__grid">
         <article class="shot" data-tilt>
           <a class="shot__link" href="https://docquanty.github.io/explore-indonesia/" aria-label="Explore Indonesia — open live page"></a>
           <div class="shot__frame">
@@ -237,10 +250,11 @@
             <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/indonesia-m.webp" type="image/webp"><img src="img/works/indonesia-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
           </div>
           <div class="shot__meta">
+            <span class="shot__num">01</span>
             <h3>Explore Indonesia</h3>
             <p data-lang="en">Travel landing: hero slideshow, swipe carousel, step timeline, count-up stats.</p>
             <p data-lang="uk">Туристичний лендінг: слайдшоу, карусель зі свайпом, таймлайн кроків, лічильники.</p>
-            <p class="shot__stack">React · TypeScript · SCSS modules · 2023</p>
+            <ul class="shot__tags"><li>React</li><li>TypeScript</li><li>SCSS</li><li>2023</li></ul>
           </div>
         </article>
         <article class="shot" data-tilt>
@@ -251,10 +265,11 @@
             <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/catalog-m.webp" type="image/webp"><img src="img/works/catalog-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
           </div>
           <div class="shot__meta">
+            <span class="shot__num">02</span>
             <h3><span data-lang="en">Housing catalog</span><span data-lang="uk">Каталог новобудов</span></h3>
-            <p data-lang="en">Working filters, sorting, favourites, a filter drawer on phones; building illustrations generated in code.</p>
+            <p data-lang="en">Working filters, sorting, favourites and a filter drawer on phones; building illustrations generated in code.</p>
             <p data-lang="uk">Робочі фільтри, сортування, обране, шухляда фільтрів на телефоні; ілюстрації будинків генеруються кодом.</p>
-            <p class="shot__stack">HTML · CSS · vanilla JS · 2021 → 2026</p>
+            <ul class="shot__tags"><li>Vanilla JS</li><li>Filters</li><li>2021 → 2026</li></ul>
           </div>
         </article>
         <article class="shot" data-tilt>
@@ -265,10 +280,11 @@
             <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/breeze-m.webp" type="image/webp"><img src="img/works/breeze-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
           </div>
           <div class="shot__meta">
+            <span class="shot__num">03</span>
             <h3>Breeze</h3>
-            <p data-lang="en">Online store home: dropdown cart, hero slider, multi-item carousel.</p>
-            <p data-lang="uk">Головна інтернет-магазину: випадний кошик, слайдер, карусель товарів.</p>
-            <p class="shot__stack">HTML · SCSS · vanilla JS · 2021</p>
+            <p data-lang="en">Online store home: dropdown cart, hero slider and a multi-item best-sellers carousel.</p>
+            <p data-lang="uk">Головна інтернет-магазину: випадний кошик, слайдер і карусель хітів продажу.</p>
+            <ul class="shot__tags"><li>E-commerce</li><li>JS carousel</li><li>2021</li></ul>
           </div>
         </article>
         <article class="shot" data-tilt>
@@ -279,10 +295,11 @@
             <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/konstruct-m.webp" type="image/webp"><img src="img/works/konstruct-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
           </div>
           <div class="shot__meta">
+            <span class="shot__num">04</span>
             <h3>Konstruct</h3>
-            <p data-lang="en">Corporate landing for a construction firm with a slide-out mobile menu.</p>
-            <p data-lang="uk">Корпоративний лендінг будівельної компанії з мобільним меню, що виїжджає збоку.</p>
-            <p class="shot__stack">HTML · SCSS · vanilla JS · 2020</p>
+            <p data-lang="en">Corporate landing for a construction firm: photo hero, services grid, slide-out mobile menu.</p>
+            <p data-lang="uk">Корпоративний лендінг будівельної компанії: фото-банер, сітка послуг, мобільне меню збоку.</p>
+            <ul class="shot__tags"><li>Landing</li><li>Mobile menu</li><li>2020</li></ul>
           </div>
         </article>
         <article class="shot" data-tilt>
@@ -293,14 +310,17 @@
             <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/avtoschool-m.webp" type="image/webp"><img src="img/works/avtoschool-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
           </div>
           <div class="shot__meta">
+            <span class="shot__num">05</span>
             <h3><span data-lang="en">Driving school</span><span data-lang="uk">Автошкола</span></h3>
-            <p data-lang="en">Online course page: schedule widget, lesson format, sign-up form.</p>
-            <p data-lang="uk">Сторінка онлайн-курсу: віджет розкладу, формат уроків, форма запису.</p>
-            <p class="shot__stack">HTML · SCSS · vanilla JS · 2021</p>
+            <p data-lang="en">Online course page: schedule widget, lesson format, course contents and a sign-up form.</p>
+            <p data-lang="uk">Сторінка онлайн-курсу: віджет розкладу, формат уроків, програма і форма запису.</p>
+            <ul class="shot__tags"><li>Landing</li><li>Form</li><li>2021</li></ul>
           </div>
         </article>
+        </div>
+        <p class="sc-more"><a class="sc-cta" href="https://docquanty.github.io/portfolio/"><span data-lang="en">All front-end works</span><span data-lang="uk">Усі роботи з верстки</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>
-      <p class="front__more"><a href="https://docquanty.github.io/portfolio/"><span data-lang="en">All front-end works</span><span data-lang="uk">Усі роботи з верстки</span> <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="publications" class="pubs">
