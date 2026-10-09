@@ -9,6 +9,7 @@
   <meta property="og:description" content="LLM systems in closed networks: RAG, agents, on-premise deployment.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
   <script>
     // Apply saved theme and language before first paint to avoid a flash.
     // Language default: browser language uk → Ukrainian, anything else → English.
@@ -25,10 +26,12 @@
   </script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <header class="top">
     <a class="top__name" href="#">K. Yurchenko</a>
     <nav class="top__nav">
       <a href="#work" data-lang="en">Work</a><a href="#work" data-lang="uk">Роботи</a>
+      <a href="#frontend" data-lang="en">Front-end</a><a href="#frontend" data-lang="uk">Верстка</a>
       <a href="#publications" data-lang="en">Publications</a><a href="#publications" data-lang="uk">Публікації</a>
       <a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="uk">Контакти</a>
       <button class="lang-toggle" type="button" aria-label="Switch language / Змінити мову">UA</button>
@@ -38,28 +41,29 @@
 
   <main>
     <section class="hero">
+      <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
       <div class="hero__text">
-        <p class="hero__kicker" data-lang="en">AI Engineer · Kyiv, Ukraine</p>
-        <p class="hero__kicker" data-lang="uk">AI-інженер · Київ</p>
-        <h1 data-lang="en">I build LLM systems that run inside closed networks.</h1>
-        <h1 data-lang="uk">Будую системи на великих мовних моделях, що працюють у закритому контурі.</h1>
-        <p class="hero__lead" data-lang="en">
+        <p class="hero__kicker" data-enter data-lang="en">AI Engineer · Kyiv, Ukraine</p>
+        <p class="hero__kicker" data-enter data-lang="uk">AI-інженер · Київ</p>
+        <h1 data-lang="en" data-split>I build LLM systems that run inside closed networks.</h1>
+        <h1 data-lang="uk" data-split>Будую системи на великих мовних моделях, що працюють у закритому контурі.</h1>
+        <p class="hero__lead" data-enter data-lang="en">
           Retrieval-augmented generation, agents and evaluation on self-hosted models —
           shipped to production for the Armed Forces of Ukraine and piloted for business.
           PhD in Computer Science (2026).
         </p>
-        <p class="hero__lead" data-lang="uk">
+        <p class="hero__lead" data-enter data-lang="uk">
           Пошук із доповненням генерації (RAG), агенти й оцінювання на локальних моделях —
           виведено в прод для ЗСУ, пілотується для бізнесу.
           Доктор філософії з комп'ютерних наук (2026).
         </p>
-        <p class="hero__links">
+        <p class="hero__links" data-enter>
           <a href="https://github.com/DocQuanty">GitHub</a>
           <a href="https://orcid.org/0000-0003-3150-0027">ORCID</a>
           <a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="uk">Контакти</a>
         </p>
       </div>
-      <picture class="hero__photo">
+      <picture class="hero__photo" data-enter>
         <source srcset="img/img-jpg/face-Konst.webp" type="image/webp">
         <img src="img/img-jpg/face-Konst.jpg" alt="Kostiantyn Yurchenko" width="220" height="220">
       </picture>
@@ -217,14 +221,86 @@
         <p class="card__stack">Python · Telethon · aiogram · PostgreSQL · OpenSpec</p>
       </article>
 
-      <p class="work__earlier" data-lang="en">
-        Earlier front-end work: <a href="https://docquanty.github.io/explore-indonesia/">Explore Indonesia</a> landing page (2023, HTML/SCSS/TypeScript)
-        and an <a href="https://docquanty.github.io/portfolio/">archive of layouts</a> (2020–2021).
-      </p>
-      <p class="work__earlier" data-lang="uk">
-        Роботи попереднього періоду: лендінг <a href="https://docquanty.github.io/explore-indonesia/">Explore Indonesia</a> (2023, HTML/SCSS/TypeScript)
-        та <a href="https://docquanty.github.io/portfolio/">архів версток</a> (2020–2021).
-      </p>
+    </section>
+
+    <section id="frontend" class="front">
+      <h2 data-lang="en">Front-end</h2>
+      <h2 data-lang="uk">Верстка</h2>
+      <p class="front__lead" data-lang="en">Where I started: adaptive layouts from 2020–2023, bugs fixed and motion added in 2026. Hover a preview to scroll through the page.</p>
+      <p class="front__lead" data-lang="uk">З чого я починав: адаптивна верстка 2020–2023 років, у 2026-му виправлені баги й додані анімації. Наведіть на превʼю — сторінка прокрутиться.</p>
+      <div class="front__grid">
+        <article class="shot" data-tilt>
+          <a class="shot__link" href="https://docquanty.github.io/explore-indonesia/" aria-label="Explore Indonesia — open live page"></a>
+          <div class="shot__frame">
+            <div class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span>explore-indonesia</span></div>
+            <div class="shot__screen"><picture><source srcset="img/works/indonesia-d.webp" type="image/webp"><img src="img/works/indonesia-d.jpg" alt="Explore Indonesia — desktop" loading="lazy" width="720" height="2400"></picture></div>
+            <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/indonesia-m.webp" type="image/webp"><img src="img/works/indonesia-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
+          </div>
+          <div class="shot__meta">
+            <h3>Explore Indonesia</h3>
+            <p data-lang="en">Travel landing: hero slideshow, swipe carousel, step timeline, count-up stats.</p>
+            <p data-lang="uk">Туристичний лендінг: слайдшоу, карусель зі свайпом, таймлайн кроків, лічильники.</p>
+            <p class="shot__stack">React · TypeScript · SCSS modules · 2023</p>
+          </div>
+        </article>
+        <article class="shot" data-tilt>
+          <a class="shot__link" href="https://docquanty.github.io/portfolio/Ilinslite%20polya/" aria-label="Housing catalog — open live page"></a>
+          <div class="shot__frame">
+            <div class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span>oselya.catalog</span></div>
+            <div class="shot__screen"><picture><source srcset="img/works/catalog-d.webp" type="image/webp"><img src="img/works/catalog-d.jpg" alt="Housing catalog — desktop" loading="lazy" width="720" height="717"></picture></div>
+            <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/catalog-m.webp" type="image/webp"><img src="img/works/catalog-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
+          </div>
+          <div class="shot__meta">
+            <h3><span data-lang="en">Housing catalog</span><span data-lang="uk">Каталог новобудов</span></h3>
+            <p data-lang="en">Working filters, sorting, favourites, a filter drawer on phones; building illustrations generated in code.</p>
+            <p data-lang="uk">Робочі фільтри, сортування, обране, шухляда фільтрів на телефоні; ілюстрації будинків генеруються кодом.</p>
+            <p class="shot__stack">HTML · CSS · vanilla JS · 2021 → 2026</p>
+          </div>
+        </article>
+        <article class="shot" data-tilt>
+          <a class="shot__link" href="https://docquanty.github.io/portfolio/magaz-breeze/" aria-label="Breeze — open live page"></a>
+          <div class="shot__frame">
+            <div class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span>breeze.store</span></div>
+            <div class="shot__screen"><picture><source srcset="img/works/breeze-d.webp" type="image/webp"><img src="img/works/breeze-d.jpg" alt="Breeze — desktop" loading="lazy" width="720" height="1356"></picture></div>
+            <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/breeze-m.webp" type="image/webp"><img src="img/works/breeze-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
+          </div>
+          <div class="shot__meta">
+            <h3>Breeze</h3>
+            <p data-lang="en">Online store home: dropdown cart, hero slider, multi-item carousel.</p>
+            <p data-lang="uk">Головна інтернет-магазину: випадний кошик, слайдер, карусель товарів.</p>
+            <p class="shot__stack">HTML · SCSS · vanilla JS · 2021</p>
+          </div>
+        </article>
+        <article class="shot" data-tilt>
+          <a class="shot__link" href="https://docquanty.github.io/portfolio/Partner_with_Konstukt/" aria-label="Konstruct — open live page"></a>
+          <div class="shot__frame">
+            <div class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span>konstruct.com</span></div>
+            <div class="shot__screen"><picture><source srcset="img/works/konstruct-d.webp" type="image/webp"><img src="img/works/konstruct-d.jpg" alt="Konstruct — desktop" loading="lazy" width="720" height="1420"></picture></div>
+            <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/konstruct-m.webp" type="image/webp"><img src="img/works/konstruct-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
+          </div>
+          <div class="shot__meta">
+            <h3>Konstruct</h3>
+            <p data-lang="en">Corporate landing for a construction firm with a slide-out mobile menu.</p>
+            <p data-lang="uk">Корпоративний лендінг будівельної компанії з мобільним меню, що виїжджає збоку.</p>
+            <p class="shot__stack">HTML · SCSS · vanilla JS · 2020</p>
+          </div>
+        </article>
+        <article class="shot" data-tilt>
+          <a class="shot__link" href="https://docquanty.github.io/portfolio/AvtoSchool/" aria-label="Driving school — open live page"></a>
+          <div class="shot__frame">
+            <div class="shot__chrome" aria-hidden="true"><i></i><i></i><i></i><span>perspektyva.school</span></div>
+            <div class="shot__screen"><picture><source srcset="img/works/avtoschool-d.webp" type="image/webp"><img src="img/works/avtoschool-d.jpg" alt="Driving school — desktop" loading="lazy" width="720" height="1609"></picture></div>
+            <div class="shot__phone" aria-hidden="true"><picture><source srcset="img/works/avtoschool-m.webp" type="image/webp"><img src="img/works/avtoschool-m.jpg" alt="" loading="lazy" width="200" height="1100"></picture></div>
+          </div>
+          <div class="shot__meta">
+            <h3><span data-lang="en">Driving school</span><span data-lang="uk">Автошкола</span></h3>
+            <p data-lang="en">Online course page: schedule widget, lesson format, sign-up form.</p>
+            <p data-lang="uk">Сторінка онлайн-курсу: віджет розкладу, формат уроків, форма запису.</p>
+            <p class="shot__stack">HTML · SCSS · vanilla JS · 2021</p>
+          </div>
+        </article>
+      </div>
+      <p class="front__more"><a href="https://docquanty.github.io/portfolio/"><span data-lang="en">All front-end works</span><span data-lang="uk">Усі роботи з верстки</span> <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="publications" class="pubs">
@@ -314,5 +390,6 @@
       paintLang();
     })();
   </script>
+  <script src="motion.js" defer></script>
 </body>
 </html>
