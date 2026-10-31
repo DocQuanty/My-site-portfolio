@@ -26,9 +26,19 @@
     } catch (e) {
       document.documentElement.setAttribute('data-lang', 'en');
     }
+    // Motion layer is on before first paint; the intro curtain plays once per session.
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('intro') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
+      sessionStorage.setItem('intro', '1');
+    } catch (e) { document.documentElement.classList.add('no-intro'); }
+    // Failsafe: if motion.js never runs, still show the hero.
+    addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.add('loaded'); }, 2500); });
   </script>
 </head>
 <body>
+  <div class="intro" aria-hidden="true"><div class="intro__name">Kostiantyn Yurchenko</div><div class="intro__bar"></div></div>
+  <div class="cursor" aria-hidden="true"><b data-lang="en">View</b><b data-lang="uk">Відкрити</b></div><div class="cursor-dot" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
   <header class="top">
     <a class="top__name" href="#">K. Yurchenko</a>
@@ -62,6 +72,7 @@
         </p>
         <p class="hero__links" data-enter>
           <a href="https://github.com/DocQuanty">GitHub</a>
+          <a href="https://www.linkedin.com/in/konstantin-yu-262489221/">LinkedIn</a>
           <a href="https://orcid.org/0000-0003-3150-0027">ORCID</a>
           <a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="uk">Контакти</a>
         </p>
@@ -70,6 +81,7 @@
         <source srcset="img/img-jpg/face-Konst.webp" type="image/webp">
         <img src="img/img-jpg/face-Konst.jpg" alt="Kostiantyn Yurchenko" width="220" height="220">
       </picture>
+      <p class="hero__scroll" aria-hidden="true"><i></i><span data-lang="en">Scroll</span><span data-lang="uk">Гортайте</span></p>
     </section>
 
     <section class="now">
@@ -102,6 +114,12 @@
         </div>
       </div>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>RAG</span><span>Ollama</span><span>Qdrant</span><span>FastAPI</span><span>pgvector</span><span>LLM-as-judge</span><span>MCP</span><span>Kubernetes</span><span>GitLab CI</span><span>Whisper</span>
+      </div>
+    </div>
 
     <section id="work" class="work">
       <h2 data-lang="en">Selected work</h2>
@@ -186,24 +204,6 @@
         <p class="card__stack">Python · Pydantic · Qdrant · PostgreSQL · Whisper · Docker</p>
       </article>
 
-      <article class="card">
-        <div class="card__head">
-          <h3 data-lang="en">CRM Dropship — SaaS for dropshipping suppliers</h3>
-          <h3 data-lang="uk">CRM Dropship — хмарна CRM-система для постачальників у моделі дропшипінгу</h3>
-          <span class="tag tag--mvp">MVP</span>
-        </div>
-        <p class="card__meta" data-lang="en">Own product · <a href="https://mydrop.com.ua">mydrop.com.ua</a> · 2025–2026</p>
-        <p class="card__meta" data-lang="uk">Власний продукт · <a href="https://mydrop.com.ua">mydrop.com.ua</a> · 2025–2026</p>
-        <p data-lang="en">
-          Orders with carrier integration, warehouse with audited stock movements, chats from three messengers, 15 KPIs.
-          AI modules on the Anthropic API: smart replies, anomaly detection, semantic search.
-        </p>
-        <p data-lang="uk">
-          Система веде замовлення з інтеграцією служби доставки, складський облік із журналом руху товарів, листування з клієнтами з трьох месенджерів та аналітику за 15 показниками.
-          Модулі на основі Anthropic API формують відповіді клієнтам, виявляють аномалії в даних і забезпечують семантичний пошук.
-        </p>
-        <p class="card__stack">NestJS · TypeScript · PostgreSQL + Prisma · Redis · BullMQ · React · Anthropic API</p>
-      </article>
 
       <article class="card">
         <div class="card__head">
@@ -226,21 +226,29 @@
 
     </section>
 
-    <section id="frontend" class="showcase">
-      <div class="showcase__bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span><span class="grid"></span><span class="grain"></span></div>
-      <div class="showcase__inner">
-        <p class="sc-eyebrow"><span class="sc-dot"></span><span data-lang="en">Front-end · 2020–2023</span><span data-lang="uk">Верстка · 2020–2023</span></p>
-        <h2 class="sc-title">
-          <span data-lang="en"><span class="w">Layouts</span> <span class="w">I</span> <span class="w">built</span> <span class="w">by</span> <span class="w">hand,</span><br><em class="w">before</em> <em class="w">AI.</em></span>
-          <span data-lang="uk"><span class="w">Верстка,</span> <span class="w">зроблена</span> <span class="w">руками,</span><br><em class="w">до</em> <em class="w">AI.</em></span>
-        </h2>
-        <p class="sc-lead" data-lang="en">Five adaptive projects — a React travel landing, a catalog with working filters, a store, a corporate landing and a course page. Hover a preview to scroll through the page.</p>
-        <p class="sc-lead" data-lang="uk">П’ять адаптивних проєктів: туристичний лендінг на React, каталог із робочими фільтрами, магазин, корпоративний лендінг і сторінка курсу. Наведіть на превʼю — сторінка прокрутиться.</p>
-        <div class="sc-stats">
-          <div class="sc-stat"><b data-count="5">5</b><span data-lang="en">projects</span><span data-lang="uk">робіт</span></div>
-          <div class="sc-stat"><b>2020–23</b><span data-lang="en">years</span><span data-lang="uk">роки</span></div>
-          <div class="sc-stat"><b>390+</b><span data-lang="en">px, adaptive</span><span data-lang="uk">px — адаптив</span></div>
-        </div>
+    <div class="bridge">
+      <div class="bridge__sticky">
+        <p class="bridge__kicker"><span data-lang="en">Front-end</span><span data-lang="uk">Верстка</span></p>
+        <p class="bridge__text" data-lang="en"><span class="bw">Where</span> <span class="bw">I</span> <span class="bw">started:</span> <em class="bw">2020–2023.</em></p>
+        <p class="bridge__text" data-lang="uk"><span class="bw">Звідси</span> <span class="bw">я</span> <span class="bw">починав:</span> <em class="bw">2020–2023.</em></p>
+        <i class="bridge__line" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <section id="frontend" class="front">
+      <h2 data-lang="en">Front-end</h2>
+      <h2 data-lang="uk">Верстка</h2>
+      <div class="front__intro">
+        <p data-lang="en">Five adaptive projects — a React travel landing, a catalog with working filters, a store, a corporate landing and a course page. Hover a preview to scroll through the page.</p>
+        <p data-lang="uk">П’ять адаптивних проєктів: туристичний лендінг на React, каталог із робочими фільтрами, магазин, корпоративний лендінг і сторінка курсу. Наведіть на превʼю — сторінка прокрутиться.</p>
+        <dl class="front__stats">
+          <div><dt data-count="5">5</dt><dd data-lang="en">projects</dd><dd data-lang="uk">робіт</dd></div>
+          <div><dt>2020–23</dt><dd data-lang="en">years</dd><dd data-lang="uk">роки</dd></div>
+          <div><dt>390+</dt><dd data-lang="en">px, adaptive</dd><dd data-lang="uk">px — адаптив</dd></div>
+        </dl>
+      </div>
+      <div class="hscroll">
+        <div class="hscroll__sticky">
         <div class="front__grid">
         <article class="shot" data-tilt>
           <a class="shot__link" href="https://docquanty.github.io/explore-indonesia/" aria-label="Explore Indonesia — open live page"></a>
@@ -317,63 +325,87 @@
             <ul class="shot__tags"><li>Landing</li><li>Form</li><li>2021</li></ul>
           </div>
         </article>
+        <a class="shot-more" href="https://docquanty.github.io/portfolio/">
+          <span class="shot-more__kicker"><span data-lang="en">Archive</span><span data-lang="uk">Архів</span></span>
+          <span class="shot-more__title"><span data-lang="en">All front-end works</span><span data-lang="uk">Усі роботи з верстки</span></span>
+          <span class="shot-more__foot">
+            <span data-lang="en">Full archive on a separate page</span><span data-lang="uk">Повний архів — на окремій сторінці</span>
+            <i class="shot-more__arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+          </span>
+        </a>
         </div>
-        <p class="sc-more"><a class="sc-cta" href="https://docquanty.github.io/portfolio/"><span data-lang="en">All front-end works</span><span data-lang="uk">Усі роботи з верстки</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
       </div>
     </section>
 
     <section id="publications" class="pubs">
       <h2 data-lang="en">Publications</h2>
       <h2 data-lang="uk">Публікації</h2>
-      <ul data-lang="en">
-        <li>
-          Rogushina J., Yurchenko K., Bova Yu. <em>Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents.</em>
-          AISTDS'2025, CEUR Workshop Proceedings, Vol. 4133, pp. 115–135.
-        </li>
-        <li>
-          Sinitsyn I., Yurchenko K., Lashchonov B., Bova Yu. <em>Architectural solution for a chatbot with recursive knowledge refinement based on LLaMA 3 and Semantic MediaWiki.</em>
-          Tavria Scientific Bulletin, Technical Sciences, 2025, no. 4. <a href="https://doi.org/10.32782/tnv-tech.2025.4.1.27">DOI</a>
-        </li>
-        <li>
-          Sinitsyn I., Rogushina J., Yurchenko K. <em>Integration of large language models with semantic processing tools as an instrument of knowledge digitalisation.</em>
-          Problems in Programming, 2025, no. 2, pp. 63–76. <a href="https://doi.org/10.15407/pp2025.02.063">DOI</a>
-        </li>
-        <li>
-          Rogushina J., Yurchenko K. <em>Ontological modeling of adult learning ecosystem as a personalization tool.</em>
-          Problems in Programming, 2025, no. 4, pp. 63–77. <a href="https://doi.org/10.15407/pp2025.04.063">DOI</a>
-        </li>
-        <li>
-          Sinitsyn I., Rogushina J., Yurchenko K., Bova Yu. <em>Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents.</em>
-          Applied Information Systems and Technologies in the Digital Society, 2025, vol. 1, no. 2, pp. 266–305. <a href="https://doi.org/10.17721/3041-2323.2025.266-305">DOI</a>
-        </li>
-      </ul>
-      <ul data-lang="uk">
-        <li>
-          Rogushina J., Yurchenko K., Bova Yu. <em>Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents.</em>
-          AISTDS'2025, CEUR Workshop Proceedings, Vol. 4133, С. 115–135.
-        </li>
-        <li>
-          Сініцин І. П., Юрченко К. Ю., Лащонов Б. В., Бова Ю. В. <em>Архітектурне рішення для чат-бота з рекурсивним уточненням знань на базі LLaMA 3 та Semantic MediaWiki.</em>
-          Таврійський науковий вісник. Серія: Технічні науки. 2025. Вип. 4. <a href="https://doi.org/10.32782/tnv-tech.2025.4.1.27">DOI</a>
-        </li>
-        <li>
-          Сініцин І. П., Рогушина Ю. В., Юрченко К. Ю. <em>Інтеграція великих мовних моделей із засобами семантичної обробки як інструмент цифровізації знань.</em>
-          Проблеми програмування. 2025. № 2. С. 63–76. <a href="https://doi.org/10.15407/pp2025.02.063">DOI</a>
-        </li>
-        <li>
-          Рогушина Ю. В., Юрченко К. Ю. <em>Онтологічне моделювання екосистеми освіти дорослих як інструмент персоніфікації.</em>
-          Проблеми програмування. 2025. № 4. С. 63–77. <a href="https://doi.org/10.15407/pp2025.04.063">DOI</a>
-        </li>
-        <li>
-          Сініцин І. П., Рогушина Ю. В., Юрченко К. Ю., Бова Ю. В. <em>Інтеграція семантичних wiki-технологій з великими мовними моделями як технологічна основа здобуття досвіду з природномовних документів.</em>
-          Прикладні інформаційні системи та технології в цифровому суспільстві. 2025. Т. 1, № 2. С. 266–305. <a href="https://doi.org/10.17721/3041-2323.2025.266-305">DOI</a>
-        </li>
-      </ul>
-      <p data-lang="en">Full list — <a href="https://orcid.org/0000-0003-3150-0027">ORCID 0000-0003-3150-0027</a>.
-        PhD thesis (2026, Institute of Software Systems, NAS of Ukraine): ontological analysis and generative AI for personalising postgraduate education.</p>
-      <p data-lang="uk">Повний список — <a href="https://orcid.org/0000-0003-3150-0027">ORCID 0000-0003-3150-0027</a>.
-        Дисертація (2026, Інститут програмних систем НАН України): методи онтологічного аналізу та генеративного ШІ в персоналізації післядипломної освіти.</p>
+      <dl class="pubs__stats">
+        <div><dt data-count="5">5</dt><dd data-lang="en">publications, 2025</dd><dd data-lang="uk">публікацій, 2025</dd></div>
+        <div><dt data-count="4">4</dt><dd data-lang="en">journal articles</dd><dd data-lang="uk">статті в журналах</dd></div>
+        <div><dt data-count="1">1</dt><dd data-lang="en">conference paper</dd><dd data-lang="uk">доповідь на конференції</dd></div>
+      </dl>
+      <div class="pubs__list">
+        <article class="pub">
+          <a class="pub__link" href="https://ceur-ws.org/Vol-4133/" aria-label="Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents — CEUR"></a>
+          <span class="pub__idx">01</span>
+          <div class="pub__body">
+            <p class="pub__venue" data-lang="en">AISTDS'2025 · CEUR Workshop Proceedings, vol. 4133, pp. 115–135</p><p class="pub__venue" data-lang="uk">AISTDS'2025 · CEUR Workshop Proceedings, т. 4133, с. 115–135</p>
+            <h3 class="pub__title" data-lang="en">Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents</h3><h3 class="pub__title" data-lang="uk">Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents</h3>
+            <p class="pub__authors" data-lang="en">Rogushina J., <b>Yurchenko K.</b>, Bova Yu.</p><p class="pub__authors" data-lang="uk">Rogushina J., <b>Yurchenko K.</b>, Bova Yu.</p>
+          </div>
+          <span class="pub__side"><span class="pub__kind" data-lang="en">Conference</span><span class="pub__kind" data-lang="uk">Конференція</span><i class="pub__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="pub__src">CEUR</span></span>
+        </article>
+        <article class="pub">
+          <a class="pub__link" href="https://doi.org/10.32782/tnv-tech.2025.4.1.27" aria-label="Architectural solution for a chatbot with recursive knowledge refinement based on LLaMA 3 and Semantic MediaWiki — DOI"></a>
+          <span class="pub__idx">02</span>
+          <div class="pub__body">
+            <p class="pub__venue" data-lang="en">Tavria Scientific Bulletin. Technical Sciences · 2025, no. 4</p><p class="pub__venue" data-lang="uk">Таврійський науковий вісник. Технічні науки · 2025, вип. 4</p>
+            <h3 class="pub__title" data-lang="en">Architectural solution for a chatbot with recursive knowledge refinement based on LLaMA 3 and Semantic MediaWiki</h3><h3 class="pub__title" data-lang="uk">Архітектурне рішення для чат-бота з рекурсивним уточненням знань на базі LLaMA 3 та Semantic MediaWiki</h3>
+            <p class="pub__authors" data-lang="en">Sinitsyn I., <b>Yurchenko K.</b>, Lashchonov B., Bova Yu.</p><p class="pub__authors" data-lang="uk">Сініцин І. П., <b>Юрченко К. Ю.</b>, Лащонов Б. В., Бова Ю. В.</p>
+          </div>
+          <span class="pub__side"><span class="pub__kind" data-lang="en">Journal</span><span class="pub__kind" data-lang="uk">Журнал</span><i class="pub__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="pub__src">DOI</span></span>
+        </article>
+        <article class="pub">
+          <a class="pub__link" href="https://doi.org/10.15407/pp2025.02.063" aria-label="Integration of large language models with semantic processing tools as an instrument of knowledge digitalisation — DOI"></a>
+          <span class="pub__idx">03</span>
+          <div class="pub__body">
+            <p class="pub__venue" data-lang="en">Problems in Programming · 2025, no. 2, pp. 63–76</p><p class="pub__venue" data-lang="uk">Проблеми програмування · 2025, № 2, с. 63–76</p>
+            <h3 class="pub__title" data-lang="en">Integration of large language models with semantic processing tools as an instrument of knowledge digitalisation</h3><h3 class="pub__title" data-lang="uk">Інтеграція великих мовних моделей із засобами семантичної обробки як інструмент цифровізації знань</h3>
+            <p class="pub__authors" data-lang="en">Sinitsyn I., Rogushina J., <b>Yurchenko K.</b></p><p class="pub__authors" data-lang="uk">Сініцин І. П., Рогушина Ю. В., <b>Юрченко К. Ю.</b></p>
+          </div>
+          <span class="pub__side"><span class="pub__kind" data-lang="en">Journal</span><span class="pub__kind" data-lang="uk">Журнал</span><i class="pub__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="pub__src">DOI</span></span>
+        </article>
+        <article class="pub">
+          <a class="pub__link" href="https://doi.org/10.15407/pp2025.04.063" aria-label="Ontological modeling of adult learning ecosystem as a personalization tool — DOI"></a>
+          <span class="pub__idx">04</span>
+          <div class="pub__body">
+            <p class="pub__venue" data-lang="en">Problems in Programming · 2025, no. 4, pp. 63–77</p><p class="pub__venue" data-lang="uk">Проблеми програмування · 2025, № 4, с. 63–77</p>
+            <h3 class="pub__title" data-lang="en">Ontological modeling of adult learning ecosystem as a personalization tool</h3><h3 class="pub__title" data-lang="uk">Онтологічне моделювання екосистеми освіти дорослих як інструмент персоніфікації</h3>
+            <p class="pub__authors" data-lang="en">Rogushina J., <b>Yurchenko K.</b></p><p class="pub__authors" data-lang="uk">Рогушина Ю. В., <b>Юрченко К. Ю.</b></p>
+          </div>
+          <span class="pub__side"><span class="pub__kind" data-lang="en">Journal</span><span class="pub__kind" data-lang="uk">Журнал</span><i class="pub__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="pub__src">DOI</span></span>
+        </article>
+        <article class="pub">
+          <a class="pub__link" href="https://doi.org/10.17721/3041-2323.2025.266-305" aria-label="Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents — DOI"></a>
+          <span class="pub__idx">05</span>
+          <div class="pub__body">
+            <p class="pub__venue" data-lang="en">Applied Information Systems and Technologies in the Digital Society · 2025, vol. 1, no. 2, pp. 266–305</p><p class="pub__venue" data-lang="uk">Прикладні інформаційні системи та технології в цифровому суспільстві · 2025, т. 1, № 2, с. 266–305</p>
+            <h3 class="pub__title" data-lang="en">Integration of Semantic Wiki Technologies with Large Language Models as a Technological Foundation for Experience Acquisition from Natural Language Documents</h3><h3 class="pub__title" data-lang="uk">Інтеграція семантичних wiki-технологій з великими мовними моделями як технологічна основа здобуття досвіду з природномовних документів</h3>
+            <p class="pub__authors" data-lang="en">Sinitsyn I., Rogushina J., <b>Yurchenko K.</b>, Bova Yu.</p><p class="pub__authors" data-lang="uk">Сініцин І. П., Рогушина Ю. В., <b>Юрченко К. Ю.</b>, Бова Ю. В.</p>
+          </div>
+          <span class="pub__side"><span class="pub__kind" data-lang="en">Journal</span><span class="pub__kind" data-lang="uk">Журнал</span><i class="pub__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M6 14 14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="pub__src">DOI</span></span>
+        </article>
+      </div>
+      <aside class="thesis">
+        <p class="thesis__kicker"><span data-lang="en">PhD thesis · 2026</span><span data-lang="uk">Дисертація · 2026</span></p>
+        <p class="thesis__title" data-lang="en">Methods of ontological analysis and generative artificial intelligence in the personalisation of postgraduate education</p>
+        <p class="thesis__title" data-lang="uk">Методи онтологічного аналізу та генеративного штучного інтелекту в персоналізації післядипломної освіти</p>
+        <p class="thesis__meta" data-lang="en">PhD in Computer Science (122) · Institute of Software Systems, NAS of Ukraine · defended 7 April 2026</p>
+        <p class="thesis__meta" data-lang="uk">Доктор філософії, 122 «Комп'ютерні науки» · Інститут програмних систем НАН України · захист 7 квітня 2026</p>
+      </aside>
+      <p class="pubs__more"><a href="https://orcid.org/0000-0003-3150-0027"><span data-lang="en">Full list on ORCID</span><span data-lang="uk">Повний список в ORCID</span> ↗</a></p>
     </section>
 
     <section id="contact" class="contact">
@@ -381,6 +413,7 @@
       <h2 data-lang="uk">Контакти</h2>
       <p>
         <a href="https://github.com/DocQuanty">github.com/DocQuanty</a> ·
+        <a href="https://www.linkedin.com/in/konstantin-yu-262489221/">LinkedIn</a> ·
         <a href="https://orcid.org/0000-0003-3150-0027">ORCID</a>
       </p>
       <p class="contact__note" data-lang="en">Open to AI engineering roles — on-premise and privacy-sensitive systems are where I do my best work.</p>
@@ -403,11 +436,21 @@
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
       function theme() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
       function paintTheme() { tBtn.textContent = theme() === 'dark' ? '☀' : '☾'; }
-      tBtn.addEventListener('click', function () {
+      tBtn.addEventListener('click', function (e) {
         var next = theme() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        paintTheme();
+        function apply() {
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (err) {}
+          paintTheme();
+        }
+        // Circular wipe from the button where the browser supports it.
+        if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+        var x = e.clientX || innerWidth - 40, y = e.clientY || 30;
+        var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 750, easing: 'cubic-bezier(.76, 0, .24, 1)', pseudoElement: '::view-transition-new(root)' });
+        });
       });
       mq.addEventListener('change', paintTheme);
       paintTheme();
