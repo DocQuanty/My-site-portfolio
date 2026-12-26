@@ -54,6 +54,7 @@ section { border-top: 0; }
 .tag--daily::before { background: currentColor; }
 .tag--pilot::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .tag--mvp { color: var(--muted); }
+.tag--paused { color: var(--muted); }
 @keyframes live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
 /* scroll progress + sticky glass header */

@@ -138,6 +138,7 @@ section:first-of-type { border-top: 0; }
 .tag--pilot { color: var(--tag-pilot); }
 .tag--daily { color: var(--tag-daily); }
 .tag--mvp { color: var(--tag-mvp); }
+.tag--paused { color: var(--tag-mvp); }
 .work__earlier { color: var(--muted); font-size: .92rem; margin-top: 24px; }
 
 /* publications */
